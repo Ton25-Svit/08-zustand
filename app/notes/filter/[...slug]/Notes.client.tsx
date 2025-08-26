@@ -2,14 +2,13 @@
 
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { fetchNotes, FetchNotesResponse } from '@/lib/api';
-import NoteForm from '@/components/NoteForm/NoteForm';
 import NoteList from '@/components/NoteList/NoteList';
 import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import SearchBox from '@/components/SearchBox/SearchBox';
-import Modal from '@/components/Modal/Modal';
 import css from './Notes.module.css';
 import Pagination from '@/components/Pagination/Pagination';
+import Link from 'next/link';
 
 type Props = {
   initialNotes: FetchNotesResponse;
@@ -20,7 +19,6 @@ export default function NotesClient({ initialNotes, tag }: Props) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleSearch = useDebouncedCallback((search: string) => {
     setDebouncedSearch(search);
@@ -50,9 +48,6 @@ export default function NotesClient({ initialNotes, tag }: Props) {
   if (error) return <p>Something went wrong: {error.message}</p>;
   if (!data) return <p>No notes found.</p>;
 
-  const handleCloseModal = () => setIsModalOpen(false);
-  const handleOpenModal = () => setIsModalOpen(true);
-
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
@@ -64,20 +59,15 @@ export default function NotesClient({ initialNotes, tag }: Props) {
             onPageChange={setPage}
           />
         )}
-        <button className={css.button} type="button" onClick={handleOpenModal}>
-          Create +
-        </button>
+        <Link className={css.button} href="/notes/action/create">
+          Create ✎
+        </Link>
       </header>
 
       {data?.data?.length > 0 ? (
         <NoteList notes={data.data} />
       ) : (
-        <p>You don`t have any notes here</p>
-      )}
-      {isModalOpen && (
-        <Modal onClose={handleCloseModal}>
-          <NoteForm onCancel={handleCloseModal} />
-        </Modal>
+        <p>Nothing to show - create your first note!</p>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import axios from 'axios'; 
+import axios from 'axios';
 import type { Note } from '@/types/note';
 import type { NewNote } from '../types/note';
 
@@ -10,7 +10,7 @@ export interface FetchNotesParams {
   page?: number;
   perPage?: number;
   search?: string;
-  tag?: string; 
+  tag?: string;
 }
 
 export interface FetchNotesResponse {
@@ -29,14 +29,14 @@ export const fetchNotes = async ({
   page = 1,
   perPage = 12,
   search = '',
-  tag, 
+  tag,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
   const response = await axios.get<RawFetchNotesResponse>('/notes', {
     params: {
       page,
       perPage,
       ...(search !== '' && { search }),
-      ...(tag ? { tag } : {}), 
+      tag,
     },
   });
 
@@ -51,7 +51,6 @@ export const fetchNotes = async ({
 
 export const fetchNoteById = async (id: string): Promise<Note> => {
   const response = await axios.get<Note>(`/notes/${id}`);
-  console.log(response);
   return response.data;
 };
 

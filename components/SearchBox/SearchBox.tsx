@@ -14,8 +14,6 @@ export default function SearchBox({ value, onChange }: SearchBoxProps) {
     <input
       className={css.input}
       type="text"
-      id="search"
-      name="search"
       placeholder="Search notes"
       value={value}
       onChange={handleChange}
